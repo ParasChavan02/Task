@@ -1,0 +1,197 @@
+You are a full-stack developer.
+Create a functional prototype web app called:
+
+“Student Speaking Assessment Report Page”
+
+This project must strictly follow the requirements below.
+
+📌 GOAL
+
+Build ONE report page that displays a student’s speaking assessment result, similar to SpeechAce / IELTS speaking score reports.
+
+⚠️ Build ONLY the TOP PART:
+
+Summary of Scores
+
+Descriptive Feedback
+
+❌ Do NOT build:
+
+Per-question transcript
+
+Question-wise feedback
+
+Login / authentication
+
+Admin panel
+
+Database
+
+Deployment
+
+AI/ML features
+
+🧱 TECH STACK (USE THIS)
+
+Frontend: HTML, CSS, JavaScript
+
+Backend: Node.js + Express
+
+Data source: In-memory JavaScript object OR JSON file
+
+Chart: Chart.js OR CSS progress bars
+
+Keep the project simple and readable.
+
+📁 PROJECT STRUCTURE (MANDATORY)
+/student-report
+ ├── server.js
+ ├── data.json (or in-memory data)
+ ├── public/
+ │   ├── index.html
+ │   ├── style.css
+ │   └── script.js
+ ├── package.json
+ └── README.md
+
+🖥️ FRONTEND REQUIREMENTS
+1️⃣ Overall Score
+
+Display Overall Score out of 9
+
+Example: 7 / 9
+
+Should be large and clearly visible at the top
+
+2️⃣ Skill-wise Scores
+
+Display individual scores (0–9 range) for:
+
+Pronunciation
+
+Fluency
+
+Vocabulary
+
+Grammar
+
+Each skill must show:
+
+Label
+
+Numeric score
+
+Visual indicator (bar or chart)
+
+3️⃣ Graphical Representation
+
+Use ONE:
+
+Progress bars (preferred)
+OR
+
+Single chart (Bar / Radar / Doughnut using Chart.js)
+
+Scores must update dynamically from backend data.
+
+🔁 FEEDBACK LOGIC (IMPORTANT)
+
+Implement automatic descriptive feedback using conditions:
+
+If score ≥ 8:
+"Excellent performance with strong control."
+
+If score between 6 and 7:
+"Good performance with minor inaccuracies."
+
+If score < 6:
+"Needs improvement."
+
+
+Feedback must change automatically when score values change
+
+Show overall feedback message below the scores
+
+🔧 BACKEND REQUIREMENTS
+
+Create ONE API endpoint:
+
+GET /api/report
+
+
+Store student scores in:
+
+data.json OR
+
+In-memory JavaScript object
+
+Example data format:
+
+{
+  "overall": 7,
+  "pronunciation": 7.5,
+  "fluency": 6.8,
+  "vocabulary": 7.2,
+  "grammar": 6.9
+}
+
+
+Serve frontend using Express static files
+
+🔗 FRONTEND ↔ BACKEND
+
+Fetch data using fetch() from /api/report
+
+Populate UI dynamically using JavaScript
+
+No hardcoded scores in HTML
+
+📄 README.md (REQUIRED)
+
+Generate a README that includes:
+
+Project overview
+
+How to run the project in Replit
+
+Where the scores are stored
+
+How feedback logic works
+
+🎯 QUALITY RULES
+
+Clean UI
+
+Beginner-friendly code
+
+Proper indentation and comments
+
+Human-written style (not robotic)
+
+🧠 FINAL INSTRUCTION
+
+Generate:
+
+Complete working code
+
+Clean UI layout
+
+Functional backend
+
+README.md
+
+This is an internship assignment prototype, not a production system.
+
+🚀 START BUILDING NOW
+
+If you want, next I can:
+
+✅ Convert this into React + Vite for Replit
+
+✅ Optimize UI to look closer to SpeechAce
+
+✅ Create viva questions + answers
+
+✅ Help you score maximum marks
+
+Just tell me what you want next 😊
