@@ -1,37 +1,33 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { type AssessmentReport } from "@shared/schema";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getReport(): Promise<AssessmentReport>;
 }
 
 export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+  async getReport(): Promise<AssessmentReport> {
+    // Hardcoded data as per requirements (In-memory object)
+    const data = {
+      overallScore: "7.0",
+      pronunciation: "7.5",
+      fluency: "6.8",
+      vocabulary: "7.2",
+      grammar: "6.9"
+    };
+    
+    // Feedback Logic
+    const score = parseFloat(data.overallScore);
+    let feedback = "Needs improvement.";
+    if (score >= 8) {
+      feedback = "Excellent performance with strong control.";
+    } else if (score >= 6) {
+      feedback = "Good performance with minor inaccuracies.";
+    }
 
-  constructor() {
-    this.users = new Map();
-  }
-
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
-  }
-
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+    return {
+      ...data,
+      feedback
+    };
   }
 }
 
